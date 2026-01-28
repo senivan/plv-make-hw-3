@@ -1,0 +1,15 @@
+.PHONY: all
+
+all: program
+
+program: main.o src.o
+	gcc -o $@ $^
+
+main.o: main.c
+	gcc -c $^
+
+src.o: src.c
+	gcc -c $^
+
+clean:
+	rm -rf program *.o
